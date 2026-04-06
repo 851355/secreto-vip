@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Placard.co.mz - Bónus Exclusivo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff0000;
+            --primary-glow: rgba(255, 0, 0, 0.6);
+            --bg-dark: #05070a;
+            --card-bg: rgba(20, 23, 30, 0.95);
+            --gold: #ffd700;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% -20%, #300, transparent),
+                radial-gradient(circle at 0% 100%, #111, transparent);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 15px;
+        }
+
+        /* Container Principal com efeito Glass */
+        .main-container {
+            width: 100%;
+            max-width: 380px;
+            background: var(--card-bg);
+            border-radius: 40px;
+            padding: 40px 25px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8), inset 0 0 20px rgba(255,255,255,0.02);
+            position: relative;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Badge Flutuante Animado */
+        .live-badge {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 15px rgba(255,0,0,0.2);
+        }
+
+        .dot { width: 6px; height: 6px; background: var(--primary); border-radius: 50%; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        /* Logo Profissional */
+        .brand-name {
+            font-size: 58px;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--primary);
+            letter-spacing: -4px;
+            line-height: 1;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 15px rgba(255,0,0,0.3));
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: #777;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        /* Tabela de Bónus de Impacto */
+        .bonus-highlight {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .bonus-label { font-size: 14px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+        .bonus-amount { 
+            font-size: 52px; 
+            font-weight: 900; 
+            background: linear-gradient(to bottom, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 5px 0;
+        }
+        .bonus-limit { 
+            color: var(--gold); 
+            font-size: 22px; 
+            font-weight: 800; 
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Texto Persuasivo */
+        .offer-text {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #d1d1d1;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            border-left: 3px solid var(--primary);
+        }
+
+        /* O BOTÃO SUPREMO */
+        .cta-btn {
+            background: linear-gradient(180deg, #ff3333 0%, #b30000 100%);
+            color: white;
+            padding: 22px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-transform: uppercase;
+            box-shadow: 0 12px 30px rgba(255, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: none;
+            margin-bottom: 25px;
+        }
+
+        .cta-btn::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(30deg);
+            animation: wave 3.5s infinite;
+        }
+
+        @keyframes wave {
+            0% { left: -60%; }
+            15% { left: 120%; }
+            100% { left: 120%; }
+        }
+
+        .cta-btn:active { transform: scale(0.96); }
+
+        /* Botão Flutuante de Registo */
+        .registo-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--primary);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.4);
+            z-index: 1000;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .registo-float:hover { transform: translateY(-5px); }
+
+        /* Rodapé Social Proof */
+        .social-proof {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+            font-size: 11px;
+            color: #555;
+            font-weight: 700;
+        }
+        .success-icon { color: #00ff88; }
+
+        /* Selo Maior de 18 */
+        .age-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #ff3333;
+            border: 1px solid rgba(255, 51, 51, 0.3);
+            margin-top: 25px;
+        }
+
+        .footer-note {
+            margin-top: 50px;
+            font-size: 10px;
+            color: #333;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="main-container">
+        <div class="live-badge">
+            <span class="dot"></span> Promoção Limitada Disponível
+        </div>
+
+        <h1 class="brand-name">PLACARD</h1>
+        <p class="brand-sub">OFICIAL MOÇAMBIQUE</p>
+
+        <div class="bonus-highlight">
+            <p class="bonus-label">Bónus de Primeiro Depósito</p>
+            <h2 class="bonus-amount">300%</h2>
+            <p class="bonus-limit">ATÉ 5.000 MT</p>
+        </div>
+
+        <div class="offer-text">
+            Regista-te agora e o teu bónus será creditado <b>automaticamente</b> após o primeiro depósito. Válido para novos jogadores.
+        </div>
+
+        <a href="https://media1.placard.co.mz/redirect.aspx?pid=2901&bid=1514" class="cta-btn">
+            REGISTAR AGORA <i class="fas fa-arrow-right"></i>
+        </a>
+
+        <div class="age-badge">
+            <span style="font-size: 18px;">🔞</span> MAIOR DE 18 ANOS
+        </div>
+
+        <div class="social-proof">
+            <span><i class="fas fa-shield-alt success-icon"></i> SEGURO</span>
+            <span><i class="fas fa-check success-icon"></i> OFICIAL</span>
+        </div>
+    </main>
+
+    <a href="https://media1.placard.co.mz/redirect.aspx?pid=2901&bid=1514" class="registo-float">
+        <i class="fas fa-user-plus"></i>
+        <span>Registo</span>
+    </a>
+
+    <div style="position: absolute; bottom: 10px; width: 100%; text-align: center;">
+        <p class="footer-note">JOGA COM RESPONSABILIDADE</p>
+    </div>
+
+</body>
+</html>
